@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Patientenverwaltung</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 🌐 Sprachumschalter -->
+  <div class="lang-switch">
+    🌐 Sprache:
+    <select id="langSelect">
+      <option value="de">Deutsch</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+
+  <main class="container">
+    <!-- Formular LINKS -->
+    <section class="glass card">
+      <h1 id="formTitle">👨‍⚕️ Patientenverwaltung</h1>
+      <form id="patientForm">
+        <label for="vorname">Vorname:</label>
+        <input type="text" id="vorname" required>
+
+        <label for="nachname">Nachname:</label>
+        <input type="text" id="nachname" required>
+
+        <label for="alter">Alter:</label>
+        <input type="number" id="alter" required>
+
+        <label for="therapie">Therapie:</label>
+        <input type="text" id="therapie" required>
+
+        <label for="notizen">Notizen:</label>
+        <textarea id="notizen"></textarea>
+
+        <button type="submit">➕ Speichern</button>
+      </form>
+    </section>
+
+    <!-- Patientenliste RECHTS -->
+    <section class="glass card">
+      <h2 id="listTitle">📄 Patientenliste</h2>
+
+      <!-- Filter & Sort -->
+      <div class="filter-bar">
+        <button class="filter-toggle">⚙️ Filter</button>
+        <div class="filter-options" style="display:none;">
+          <label for="filterAlter">Alter:</label>
+          <input type="number" id="filterAlter" placeholder="z.B. 30">
+
+          <label for="filterDatum">Datum:</label>
+          <input type="date" id="filterDatum">
+
+          <button id="applyFilter">✅ Anwenden</button>
+        </div>
+
+        <label for="sortSelect">Sortieren:</label>
+        <select id="sortSelect">
+          <option value="newest">Neueste zuerst</option>
+          <option value="oldest">Älteste zuerst</option>
+        </select>
+      </div>
+
+      <!-- Tabelle -->
+      <table id="patientTable">
+        <thead>
+          <tr>
+            <th>Vorname</th>
+            <th>Nachname</th>
+            <th>Alter</th>
+            <th>Therapie</th>
+            <th>Notizen</th>
+            <th>Aktionen</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Toast-Nachricht -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Script -->
+  <script src="script.js" defer></script>
+</body>
+</html>
